@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title id="page-title">AniPulse — Your Ultimate Anime Source</title>
+<meta name="description" id="page-desc" content="Reviews, top lists, news and guides for every anime fan. Updated daily.">
+<meta property="og:title" id="og-title" content="AniPulse — Your Ultimate Anime Source">
+<meta property="og:description" id="og-desc" content="Reviews, top lists, news and guides for every anime fan.">
+<meta property="og:image" id="og-image" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   ANIPULSE — EDITORIAL MAGAZINE DESIGN
+   Dark cinematic theme, bold typography
+══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0a0f;
+  --ink2:#12121a;
+  --ink3:#1c1c28;
+  --card:#181820;
+  --border:rgba(255,255,255,.07);
+  --border2:rgba(255,255,255,.12);
+  --text:#e8e8f0;
+  --muted:#7a7a8e;
+  --muted2:#4a4a5e;
+  --red:#e63946;
+  --red2:#c1121f;
+  --gold:#ffd60a;
+  --gold2:#e6ac00;
+  --teal:#06d6a0;
+  --purple:#7b2d8b;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-serif:'DM Serif Display',serif;
+  --font-body:'DM Sans',sans-serif;
+  --radius:6px;
+  --radius2:10px;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+  --shadow2:0 8px 48px rgba(0,0,0,.6);
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:var(--font-body);cursor:pointer;border:none;background:none}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--ink2)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+/* ── GRAIN OVERLAY ── */
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.4}
+
+/* ══ TOPBAR ══ */
+.topbar{background:rgba(10,10,15,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:500;padding:0 24px}
+.topbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;height:60px;gap:24px}
+.logo{font-family:var(--font-display);font-size:32px;letter-spacing:2px;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:0}
+.logo span{color:var(--red)}
+.logo-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;margin-left:3px;margin-bottom:8px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.7}}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav-btn{padding:7px 14px;font-size:13px;font-weight:500;color:var(--muted);border-radius:var(--radius);transition:all .2s;cursor:pointer;letter-spacing:.3px}
+.nav-btn:hover,.nav-btn.active{color:var(--text);background:rgba(255,255,255,.07)}
+.search-btn{width:36px;height:36px;border-radius:var(--radius);background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s;cursor:pointer}
+.search-btn:hover{background:var(--red);color:#fff}
+
+/* ── SEARCH BAR ── */
+.search-bar{background:var(--ink2);border-bottom:1px solid var(--border);padding:12px 24px;display:none}
+.search-bar.open{display:block}
+.search-inner{max-width:1200px;margin:0 auto}
+.search-input{width:100%;background:var(--ink3);border:1px solid var(--border2);color:var(--text);padding:10px 16px;border-radius:var(--radius);font-size:15px;font-family:var(--font-body);outline:none;transition:border-color .2s}
+.search-input:focus{border-color:var(--red)}
+.search-input::placeholder{color:var(--muted2)}
+
+/* ══ MAIN LAYOUT ══ */
+.site-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.page{display:none}.page.active{display:block}
+
+/* ══ HERO SECTION ══ */
+.hero{padding:32px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:2px;border-radius:var(--radius2);overflow:hidden;box-shadow:var(--shadow2)}
+@media(max-width:768px){.hero-grid{grid-template-columns:1fr}}
+.hero-main{position:relative;cursor:pointer;overflow:hidden}
+.hero-main img{width:100%;height:420px;object-fit:cover;transition:transform .5s ease}
+.hero-main:hover img{transform:scale(1.04)}
+.hero-main-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.3) 50%,transparent 100%)}
+.hero-main-content{position:absolute;bottom:0;left:0;right:0;padding:28px}
+.hero-stack{display:flex;flex-direction:column;gap:2px}
+.hero-side{position:relative;cursor:pointer;overflow:hidden}
+.hero-side img{width:100%;height:209px;object-fit:cover;transition:transform .5s ease}
+.hero-side:hover img{transform:scale(1.04)}
+.hero-side-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.2) 60%,transparent 100%)}
+.hero-side-content{position:absolute;bottom:0;left:0;right:0;padding:16px 18px}
+.cat-badge{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;padding:3px 10px;border-radius:3px;margin-bottom:8px}
+.cat-badge.teal{background:var(--teal);color:#000}
+.cat-badge.gold{background:var(--gold);color:#000}
+.hero-main-title{font-family:var(--font-serif);font-size:26px;line-height:1.2;color:#fff;margin-bottom:8px}
+.hero-side-title{font-family:var(--font-serif);font-size:16px;line-height:1.3;color:#fff}
+.hero-meta{font-size:12px;color:rgba(255,255,255,.5);display:flex;gap:12px;align-items:center;margin-top:6px}
+
+/* ══ AD SLOTS ══ */
+.ad-slot{background:var(--ink2);border:1px dashed var(--border2);border-radius:var(--radius);text-align:center;color:var(--muted2);font-size:11px;letter-spacing:.5px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden}
+.ad-slot::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 48%,rgba(255,255,255,.02) 50%,transparent 52%);background-size:20px 20px}
+.ad-banner{height:90px;margin:24px 0}.ad-banner-label{font-size:10px}
+.ad-rect{min-height:250px;width:100%}
+.ad-inline{height:120px;margin:28px 0}
+
+/* ══ SECTION HEADERS ══ */
+.section-head{display:flex;align-items:center;gap:16px;margin:40px 0 24px}
+.section-head h2{font-family:var(--font-display);font-size:28px;letter-spacing:1px;color:var(--text)}
+.section-head-line{flex:1;height:1px;background:linear-gradient(to right,var(--red),transparent)}
+.section-head-badge{background:var(--red);color:#fff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:3px 10px;border-radius:3px}
+
+/* ══ BLOG GRID ══ */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.blog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.blog-grid{grid-template-columns:1fr}}
+
+.post-card{background:var(--card);border-radius:var(--radius2);overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;border:1px solid var(--border)}
+.post-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:rgba(230,57,70,.3)}
+.post-card-img{position:relative;overflow:hidden}
+.post-card-img img{width:100%;height:190px;object-fit:cover;transition:transform .4s ease}
+.post-card:hover .post-card-img img{transform:scale(1.06)}
+.post-card-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5) 0%,transparent 60%)}
+.post-card-body{padding:16px}
+.post-card-title{font-family:var(--font-serif);font-size:16px;line-height:1.35;margin-bottom:8px;color:var(--text);transition:color .2s}
+.post-card:hover .post-card-title{color:var(--red)}
+.post-card-excerpt{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-card-meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted2)}
+.post-card-meta .read-time{display:flex;align-items:center;gap:4px}
+
+/* ══ SIDEBAR LAYOUT ══ */
+.content-with-sidebar{display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:start}
+@media(max-width:900px){.content-with-sidebar{grid-template-columns:1fr}}
+.sidebar-widget{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:20px;margin-bottom:20px}
+.sidebar-widget-title{font-family:var(--font-display);font-size:18px;letter-spacing:1px;color:var(--text);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.sidebar-post{display:flex;gap:12px;margin-bottom:14px;cursor:pointer;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.sidebar-post:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.sidebar-post img{width:72px;height:60px;object-fit:cover;border-radius:var(--radius);flex-shrink:0;transition:transform .2s}
+.sidebar-post:hover img{transform:scale(1.05)}
+.sidebar-post-title{font-size:13px;font-weight:500;line-height:1.4;color:var(--text);transition:color .2s}
+.sidebar-post:hover .sidebar-post-title{color:var(--red)}
+.sidebar-post-date{font-size:11px;color:var(--muted2);margin-top:4px}
+
+/* ══ CATEGORIES ══ */
+.cat-grid{display:flex;flex-wrap:wrap;gap:8px}
+.cat-tag{padding:6px 14px;background:var(--ink3);border:1px solid var(--border);border-radius:20px;font-size:13px;color:var(--muted);cursor:pointer;transition:all .2s}
+.cat-tag:hover,.cat-tag.active{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ══ PAGINATION ══ */
+.pagination{display:flex;justify-content:center;gap:8px;padding:32px 0}
+.page-btn{width:38px;height:38px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;font-family:var(--font-body)}
+.page-btn:hover,.page-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.page-btn.dots{cursor:default;background:transparent;border-color:transparent}
+
+/* ══ SINGLE POST PAGE ══ */
+.post-hero{position:relative;height:460px;overflow:hidden}
+.post-hero img{width:100%;height:100%;object-fit:cover}
+.post-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,15,1) 0%,rgba(10,10,15,.7) 40%,rgba(10,10,15,.2) 100%)}
+.post-hero-content{position:absolute;bottom:0;left:0;right:0;padding:40px;max-width:800px}
+.post-header{padding:40px 0 32px}
+.post-title{font-family:var(--font-serif);font-size:clamp(26px,4vw,42px);line-height:1.2;color:var(--text);margin-bottom:16px}
+.post-meta-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:32px}
+.post-meta-row strong{color:var(--text)}
+.post-body{font-size:16px;line-height:1.85;color:#c8c8d8;max-width:720px}
+.post-body h2{font-family:var(--font-serif);font-size:26px;color:var(--text);margin:36px 0 16px;padding-left:14px;border-left:3px solid var(--red)}
+.post-body h3{font-family:var(--font-serif);font-size:20px;color:var(--text);margin:28px 0 12px}
+.post-body p{margin-bottom:20px}
+.post-body ul,ol{margin:0 0 20px 24px}
+.post-body li{margin-bottom:8px}
+.post-body blockquote{border-left:3px solid var(--gold);padding:12px 20px;background:var(--ink3);border-radius:0 var(--radius) var(--radius) 0;margin:24px 0;font-style:italic;color:var(--muted)}
+.post-body a{color:var(--red);text-decoration:underline;text-decoration-color:rgba(230,57,70,.4)}
+.post-body strong{color:var(--text);font-weight:600}
+.post-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}
+.post-tag{padding:5px 12px;background:var(--ink3);border:1px solid var(--border);border-radius:20px;font-size:12px;color:var(--muted);cursor:pointer;transition:all .2s}
+.post-tag:hover{color:var(--text);border-color:var(--muted)}
+
+/* ══ RELATED POSTS ══ */
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:768px){.related-grid{grid-template-columns:1fr}}
+
+/* ══ TICKER ══ */
+.ticker-wrap{background:var(--red);padding:9px 0;overflow:hidden}
+.ticker-inner{display:flex;gap:48px;animation:ticker 30s linear infinite;white-space:nowrap}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:8px}
+.ticker-sep{color:rgba(255,255,255,.4);font-size:10px}
+
+/* ══ FOOTER ══ */
+.footer{background:var(--ink2);border-top:1px solid var(--border);margin-top:60px;padding:40px 24px 24px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:32px}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr}}
+.footer-logo{font-family:var(--font-display);font-size:28px;letter-spacing:2px;color:var(--text);margin-bottom:12px}
+.footer-logo span{color:var(--red)}
+.footer-desc{font-size:13px;color:var(--muted);line-height:1.7}
+.footer-col-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links a{font-size:13px;color:var(--muted);transition:color .2s;cursor:pointer}
+.footer-links a:hover{color:var(--red)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted2)}
+.footer-bottom a{color:var(--muted2);transition:color .2s}
+.footer-bottom a:hover{color:var(--muted)}
+
+/* ══ SEARCH RESULTS ══ */
+.search-results-count{font-size:13px;color:var(--muted);margin-bottom:20px}
+.no-results{text-align:center;padding:60px 20px;color:var(--muted)}
+.no-results .nr-icon{font-size:48px;margin-bottom:16px}
+.no-results h3{font-family:var(--font-serif);font-size:24px;color:var(--text);margin-bottom:8px}
+
+/* ══ BACK BTN ══ */
+.back-btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;padding:8px 0;transition:color .2s;margin-bottom:4px}
+.back-btn:hover{color:var(--red)}
+
+/* ══ CATEGORY PAGE ══ */
+.cat-header{padding:32px 0 24px;border-bottom:1px solid var(--border);margin-bottom:32px}
+.cat-header h1{font-family:var(--font-display);font-size:48px;letter-spacing:2px;color:var(--text)}
+.cat-header p{font-size:14px;color:var(--muted);margin-top:6px}
+
+/* ══ ANIMATIONS ══ */
+.fade-in{animation:fadeIn .4s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.stagger>*{animation:fadeIn .4s ease both}
+.stagger>*:nth-child(1){animation-delay:.05s}
+.stagger>*:nth-child(2){animation-delay:.1s}
+.stagger>*:nth-child(3){animation-delay:.15s}
+.stagger>*:nth-child(4){animation-delay:.2s}
+.stagger>*:nth-child(5){animation-delay:.25s}
+.stagger>*:nth-child(6){animation-delay:.3s}
+
+/* ══ PROGRESS BAR ══ */
+#read-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(to right,var(--red),var(--gold));width:0%;z-index:9999;transition:width .1s}
+
+/* ══ BACK TO TOP ══ */
+#back-top{position:fixed;bottom:24px;right:24px;width:42px;height:42px;background:var(--red);border-radius:var(--radius);display:none;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#fff;box-shadow:var(--shadow);z-index:400;transition:all .2s}
+#back-top:hover{background:var(--red2);transform:translateY(-2px)}
+#back-top.show{display:flex}
+
+/* LOAD MORE */
+.load-more-wrap{text-align:center;padding:24px 0 8px}
+.load-more-btn{padding:12px 32px;background:transparent;border:1.5px solid var(--border2);color:var(--muted);border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;font-family:var(--font-body)}
+.load-more-btn:hover{border-color:var(--red);color:var(--text);background:rgba(230,57,70,.06)}
+
+/* COOKIE BANNER */
+.cookie-banner{position:fixed;bottom:0;left:0;right:0;background:var(--ink2);border-top:1px solid var(--border2);padding:16px 24px;z-index:800;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cookie-banner p{font-size:13px;color:var(--muted)}
+.cookie-banner a{color:var(--red)}
+.cookie-accept{padding:8px 20px;background:var(--red);color:#fff;border-radius:var(--radius);font-size:13px;cursor:pointer;font-family:var(--font-body);font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="read-progress"></div>
+<div id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<!-- ══ TOPBAR ══ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo" onclick="goHome()">Ani<span>Pulse</span><div class="logo-dot"></div></div>
+    <nav class="nav" id="main-nav">
+      <div class="nav-btn active" onclick="goHome()">Home</div>
+      <div class="nav-btn" onclick="showCategoryPage('Top Lists')">Top Lists</div>
+      <div class="nav-btn" onclick="showCategoryPage('Reviews')">Reviews</div>
+      <div class="nav-btn" onclick="showCategoryPage('News')">News</div>
+    </nav>
+    <div class="search-btn" onclick="toggleSearch()" title="Search">🔍</div>
+  </div>
+</header>
+
+<!-- ── SEARCH BAR ── -->
+<div class="search-bar" id="search-bar">
+  <div class="search-inner">
+    <input class="search-input" id="search-input" type="text" placeholder="Search anime reviews, top lists, news..." oninput="doSearch(this.value)">
+  </div>
+</div>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker-inner"><!-- JS fills --></div>
+</div>
+
+<!-- ══ PAGES ══ -->
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="site-wrap">
+    <!-- Hero -->
+    <div class="hero fade-in" id="hero-section"></div>
+
+    <!-- Top Ad Banner -->
+    <div class="ad-slot ad-banner">
+      <span class="ad-banner-label">Advertisement</span>
+      <!-- MONETAG: paste script here -->
+      <span>[ 728×90 — Paste Monetag / A-Ads script here ]</span>
+    </div>
+
+    <!-- Main content + sidebar -->
+    <div class="content-with-sidebar">
+      <div>
+        <div class="section-head">
+          <h2>LATEST ARTICLES</h2>
+          <div class="section-head-line"></div>
+        </div>
+        <!-- Category filter -->
+        <div class="cat-grid" style="margin-bottom:24px" id="cat-filter">
+          <div class="cat-tag active" onclick="filterCat('all',this)">All</div>
+        </div>
+        <!-- Blog grid -->
+        <div class="blog-grid stagger" id="home-grid"></div>
+        <!-- Load more -->
+        <div class="load-more-wrap" id="load-more-wrap" style="display:none">
+          <button class="load-more-btn" onclick="loadMore()">Load More Articles</button>
+        </div>
+      </div>
+      <!-- Sidebar -->
+      <aside>
+        <div class="ad-slot ad-rect">
+          <span style="font-size:10px;text-transform:uppercase;letter-spacing:.5px">Advertisement</span>
+          <!-- A-ADS: paste 300x250 code here -->
+          <span>[ 300×250 — A-Ads / Ezoic ]</span>
+        </div>
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-title">🔥 TRENDING</div>
+          <div id="sidebar-trending"></div>
+        </div>
+        <div class="sidebar-widget" style="margin-top:16px">
+          <div class="sidebar-widget-title">📂 CATEGORIES</div>
+          <div id="sidebar-cats" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+        <div class="ad-slot" style="min-height:200px;margin-top:16px;border-radius:var(--radius2)">
+          <span style="font-size:10px;text-transform:uppercase;letter-spacing:.5px">Advertisement</span>
+          <span>[ 300×200 — Ezoic / Monetag ]</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- SINGLE POST PAGE -->
+<div id="page-post" class="page">
+  <div class="post-hero fade-in">
+    <img id="post-hero-img" src="" alt="">
+    <div class="post-hero-overlay"></div>
+  </div>
+  <div class="site-wrap">
+    <div class="content-with-sidebar">
+      <article>
+        <div class="post-header fade-in">
+          <div class="back-btn" onclick="goBack()">← Back</div>
+          <div id="post-cat-badge"></div>
+          <h1 class="post-title" id="post-title-el"></h1>
+          <div class="post-meta-row" id="post-meta-el"></div>
+          <!-- Inline ad -->
+          <div class="ad-slot ad-inline">
+            <span style="font-size:10px;text-transform:uppercase;letter-spacing:.5px">Advertisement</span>
+            <!-- MONETAG In-Page Push: paste here -->
+            <span>[ In-article Ad — Monetag In-Page Push ]</span>
+          </div>
+          <div class="post-body" id="post-body-el"></div>
+          <!-- Post bottom ad -->
+          <div class="ad-slot ad-inline" style="margin-top:32px">
+            <span style="font-size:10px;text-transform:uppercase;letter-spacing:.5px">Advertisement</span>
+            <span>[ Post Bottom — Affiliate / Display Ad ]</span>
+          </div>
+          <div class="post-tags" id="post-tags-el"></div>
+        </div>
+        <!-- Related posts -->
+        <div class="section-head" style="margin-top:40px">
+          <h2>RELATED POSTS</h2>
+          <div class="section-head-line"></div>
+        </div>
+        <div class="related-grid stagger" id="related-grid"></div>
+      </article>
+      <!-- Sidebar -->
+      <aside style="position:sticky;top:80px">
+        <div class="ad-slot ad-rect">
+          <span style="font-size:10px;text-transform:uppercase;letter-spacing:.5px">Advertisement</span>
+          <span>[ Sticky 300×250 — Highest CPM Position ]</span>
+        </div>
+        <div class="sidebar-widget" style="margin-top:16px">
+          <div class="sidebar-widget-title">🔥 TRENDING</div>
+          <div id="post-sidebar-trending"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY PAGE -->
+<div id="page-category" class="page">
+  <div class="site-wrap">
+    <div class="cat-header fade-in">
+      <div class="back-btn" onclick="goBack()">← Home</div>
+      <h1 id="cat-page-title">Category</h1>
+      <p id="cat-page-count"></p>
+    </div>
+    <div class="ad-slot ad-banner">
+      <span class="ad-banner-label">Advertisement</span>
+      <span>[ 728×90 Banner ]</span>
+    </div>
+    <div class="blog-grid stagger" id="cat-grid"></div>
+  </div>
+</div>
+
+<!-- SEARCH PAGE -->
+<div id="page-search" class="page">
+  <div class="site-wrap" style="padding-top:32px">
+    <div class="back-btn" onclick="goBack()">← Back</div>
+    <div class="search-results-count" id="search-count"></div>
+    <div class="blog-grid stagger" id="search-grid"></div>
+    <div class="no-results" id="no-results" style="display:none">
+      <div class="nr-icon">🔍</div>
+      <h3>No results found</h3>
+      <p style="color:var(--muted)">Try different keywords</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Ani<span>Pulse</span></div>
+        <p class="footer-desc">Your ultimate source for anime reviews, top lists, news and deep dives. Updated daily. No fluff, just pure anime content.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a onclick="goHome()">Home</a></li>
+          <li><a onclick="showCategoryPage('Top Lists')">Top Lists</a></li>
+          <li><a onclick="showCategoryPage('Reviews')">Reviews</a></li>
+          <li><a onclick="showCategoryPage('News')">News</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Info</div>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="advertise.html">Advertise</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AniPulse. All rights reserved.</span>
+      <span>Made for anime fans, by anime fans.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookie-banner" style="display:none">
+  <p>We use cookies to improve your experience. <a href="privacy.html">Learn more</a>.</p>
+  <button class="cookie-accept" onclick="acceptCookies()">Accept</button>
+</div>
+
+<!-- ══ SCRIPTS ══ -->
+<script src="js/posts.js"></script>
+<script>
+// ════════════════════════════════════════════════
+//  AniPulse — Blog Engine
+// ════════════════════════════════════════════════
+
+let currentPage   = 1;
+let currentFilter = 'all';
+let shownCount    = POSTS_PER_PAGE;
+let history_stack = [];
+
+// ── INIT ─────────────────────────────────────
+(function init() {
+  buildTicker();
+  buildHero();
+  buildCatFilter();
+  buildHomeGrid();
+  buildSidebar();
+  setupScroll();
+  checkCookieBanner();
+  // Handle direct URL with hash
+  if(location.hash) handleHash(location.hash);
+})();
+
+// ── TICKER ───────────────────────────────────
+function buildTicker() {
+  const items = POSTS.slice(0,6).map(p =>
+    `<span class="ticker-item">
+      <span style="color:rgba(255,255,255,.5)">★</span>
+      ${p.category}: ${p.title.slice(0,50)}${p.title.length>50?'...':''}
+      <span class="ticker-sep">◆</span>
+    </span>`
+  ).join('').repeat(2);
+  document.getElementById('ticker-inner').innerHTML = items;
+}
+
+// ── HERO ─────────────────────────────────────
+function buildHero() {
+  const featured = POSTS.filter(p => p.featured);
+  const main     = featured[0] || POSTS[0];
+  const sideA    = featured[1] || POSTS[1];
+  const sideB    = featured[2] || POSTS[2];
+
+  const badgeColor = (cat) => cat==='Top Lists'?'gold':cat==='News'?'teal':'';
+
+  document.getElementById('hero-section').innerHTML = `
+    <div class="hero-grid">
+      <div class="hero-main" onclick="openPost('${main.slug}')">
+        <img src="${main.image}" alt="${main.title}" loading="eager">
+        <div class="hero-main-overlay"></div>
+        <div class="hero-main-content">
+          <span class="cat-badge ${badgeColor(main.category)}">${main.category}</span>
+          <h2 class="hero-main-title">${main.title}</h2>
+          <div class="hero-meta">
+            <span>${formatDate(main.date)}</span>
+            <span>·</span>
+            <span>${main.readTime} min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stack">
+        <div class="hero-side" onclick="openPost('${sideA.slug}')">
+          <img src="${sideA.image}" alt="${sideA.title}" loading="lazy">
+          <div class="hero-side-overlay"></div>
+          <div class="hero-side-content">
+            <span class="cat-badge ${badgeColor(sideA.category)}">${sideA.category}</span>
+            <div class="hero-side-title">${sideA.title}</div>
+            <div class="hero-meta"><span>${formatDate(sideA.date)}</span><span>·</span><span>${sideA.readTime} min</span></div>
+          </div>
+        </div>
+        <div class="hero-side" onclick="openPost('${sideB.slug}')">
+          <img src="${sideB.image}" alt="${sideB.title}" loading="lazy">
+          <div class="hero-side-overlay"></div>
+          <div class="hero-side-content">
+            <span class="cat-badge ${badgeColor(sideB.category)}">${sideB.category}</span>
+            <div class="hero-side-title">${sideB.title}</div>
+            <div class="hero-meta"><span>${formatDate(sideB.date)}</span><span>·</span><span>${sideB.readTime} min</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ── CAT FILTER ────────────────────────────────
+function buildCatFilter() {
+  const el = document.getElementById('cat-filter');
+  CATEGORIES.forEach(cat => {
+    const d = document.createElement('div');
+    d.className = 'cat-tag';
+    d.textContent = cat;
+    d.onclick = () => filterCat(cat, d);
+    el.appendChild(d);
+  });
+}
+
+function filterCat(cat, el) {
+  currentFilter = cat;
+  shownCount    = POSTS_PER_PAGE;
+  document.querySelectorAll('#cat-filter .cat-tag').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  buildHomeGrid();
+}
+
+// ── HOME GRID ────────────────────────────────
+function buildHomeGrid() {
+  const filtered = currentFilter === 'all' ? POSTS : POSTS.filter(p => p.category === currentFilter);
+  const visible  = filtered.slice(0, shownCount);
+  const grid     = document.getElementById('home-grid');
+  const lmw      = document.getElementById('load-more-wrap');
+
+  grid.innerHTML = visible.map(p => postCard(p)).join('');
+  grid.className = 'blog-grid stagger';
+  lmw.style.display = filtered.length > shownCount ? 'block' : 'none';
+}
+
+function loadMore() {
+  shownCount += POSTS_PER_PAGE;
+  buildHomeGrid();
+}
+
+// ── POST CARD HTML ─────────────────────────────
+function postCard(p) {
+  const badgeColor = p.category==='Top Lists'?'gold':p.category==='News'?'teal':'';
+  return `
+    <div class="post-card" onclick="openPost('${p.slug}')">
+      <div class="post-card-img">
+        <img src="${p.image}" alt="${p.title}" loading="lazy">
+        <div class="post-card-img-overlay"></div>
+        <span class="cat-badge ${badgeColor}" style="position:absolute;top:10px;left:10px">${p.category}</span>
+      </div>
+      <div class="post-card-body">
+        <h3 class="post-card-title">${p.title}</h3>
+        <p class="post-card-excerpt">${p.excerpt}</p>
+        <div class="post-card-meta">
+          <span>${formatDate(p.date)}</span>
+          <span class="read-time">📖 ${p.readTime} min</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── SIDEBAR ──────────────────────────────────
+function buildSidebar() {
+  const trending = POSTS.slice(0, 5);
+  ['sidebar-trending','post-sidebar-trending'].forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.innerHTML = trending.map(p => `
+      <div class="sidebar-post" onclick="openPost('${p.slug}')">
+        <img src="${p.image}" alt="${p.title}" loading="lazy">
+        <div>
+          <div class="sidebar-post-title">${p.title}</div>
+          <div class="sidebar-post-date">${formatDate(p.date)} · ${p.readTime} min</div>
+        </div>
+      </div>
+    `).join('');
+  });
+
+  const catsEl = document.getElementById('sidebar-cats');
+  if(catsEl) {
+    catsEl.innerHTML = CATEGORIES.map(cat => {
+      const count = POSTS.filter(p => p.category===cat).length;
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--ink3);border-radius:var(--radius);cursor:pointer;transition:all .2s" 
+          onmouseover="this.style.background='rgba(230,57,70,.15)'" onmouseout="this.style.background='var(--ink3)'"
+          onclick="showCategoryPage('${cat}')">
+          <span style="font-size:13px;color:var(--text)">${cat}</span>
+          <span style="font-size:11px;color:var(--muted);background:var(--ink2);padding:2px 8px;border-radius:10px">${count}</span>
+        </div>`;
+    }).join('');
+  }
+}
+
+// ── OPEN POST ─────────────────────────────────
+function openPost(slug) {
+  const post = POSTS.find(p => p.slug === slug);
+  if(!post) return;
+
+  history_stack.push(getCurrentPageId());
+  showPage('post');
+  window.scrollTo(0,0);
+
+  // SEO
+  document.title = post.title + ' — AniPulse';
+  document.getElementById('og-title').content   = post.title;
+  document.getElementById('og-desc').content    = post.excerpt;
+  document.getElementById('og-image').content   = post.image;
+  location.hash = post.slug;
+
+  // Hero
+  document.getElementById('post-hero-img').src = post.image;
+  document.getElementById('post-hero-img').alt = post.title;
+
+  // Badge
+  const bc = post.category==='Top Lists'?'gold':post.category==='News'?'teal':'';
+  document.getElementById('post-cat-badge').innerHTML = `<span class="cat-badge ${bc}" style="margin-bottom:12px">${post.category}</span>`;
+
+  // Title + meta
+  document.getElementById('post-title-el').textContent = post.title;
+  document.getElementById('post-meta-el').innerHTML = `
+    <span>${formatDate(post.date)}</span>
+    <span>·</span>
+    <span>📖 ${post.readTime} min read</span>
+    <span>·</span>
+    <span style="color:var(--red)">AniPulse</span>
+  `;
+
+  // Body
+  document.getElementById('post-body-el').innerHTML = post.body;
+
+  // Tags
+  document.getElementById('post-tags-el').innerHTML =
+    post.tags.map(t => `<span class="post-tag" onclick="searchTag('${t}')">#${t}</span>`).join('');
+
+  // Related
+  const related = POSTS.filter(p => p.slug !== slug && p.category === post.category).slice(0,3);
+  document.getElementById('related-grid').innerHTML = related.map(p => postCard(p)).join('');
+
+  // Sidebar
+  buildSidebar();
+
+  // Read progress
+  updateReadProgress();
+}
+
+// ── CATEGORY PAGE ─────────────────────────────
+function showCategoryPage(cat) {
+  history_stack.push(getCurrentPageId());
+  const posts = POSTS.filter(p => p.category === cat);
+  document.getElementById('cat-page-title').textContent = cat;
+  document.getElementById('cat-page-count').textContent = `${posts.length} articles`;
+  document.getElementById('cat-grid').innerHTML = posts.map(p => postCard(p)).join('');
+  document.title = cat + ' — AniPulse';
+  showPage('category');
+  window.scrollTo(0,0);
+
+  // Update nav active
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim() === cat);
+  });
+}
+
+// ── SEARCH ───────────────────────────────────
+let searchTimeout;
+function toggleSearch() {
+  const bar = document.getElementById('search-bar');
+  bar.classList.toggle('open');
+  if(bar.classList.contains('open')) document.getElementById('search-input').focus();
+  else { document.getElementById('search-input').value=''; }
+}
+
+function doSearch(query) {
+  clearTimeout(searchTimeout);
+  if(!query.trim()) return;
+  searchTimeout = setTimeout(() => {
+    const q = query.toLowerCase();
+    const results = POSTS.filter(p =>
+      p.title.toLowerCase().includes(q) ||
+      p.excerpt.toLowerCase().includes(q) ||
+      p.tags.some(t => t.includes(q)) ||
+      p.category.toLowerCase().includes(q)
+    );
+    history_stack.push(getCurrentPageId());
+    showPage('search');
+    document.getElementById('search-count').textContent = `${results.length} result${results.length!==1?'s':''} for "${query}"`;
+    document.getElementById('search-grid').innerHTML = results.map(p => postCard(p)).join('');
+    document.getElementById('no-results').style.display = results.length ? 'none' : 'block';
+    window.scrollTo(0,0);
+  }, 300);
+}
+
+function searchTag(tag) {
+  document.getElementById('search-bar').classList.add('open');
+  document.getElementById('search-input').value = tag;
+  doSearch(tag);
+}
+
+// ── NAVIGATION ───────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+}
+
+function getCurrentPageId() {
+  const active = document.querySelector('.page.active');
+  return active ? active.id.replace('page-','') : 'home';
+}
+
+function goHome() {
+  history_stack = [];
+  showPage('home');
+  document.title = 'AniPulse — Your Ultimate Anime Source';
+  location.hash = '';
+  document.querySelectorAll('.nav-btn').forEach((b,i) => b.classList.toggle('active', i===0));
+  window.scrollTo(0,0);
+}
+
+function goBack() {
+  const prev = history_stack.pop();
+  if(prev === 'home' || !prev) goHome();
+  else if(prev === 'post') showPage('post');
+  else if(prev === 'category') showPage('category');
+  else goHome();
+  window.scrollTo(0,0);
+}
+
+// ── URL HASH ROUTING ─────────────────────────
+function handleHash(hash) {
+  const slug = hash.replace('#','');
+  const post = POSTS.find(p => p.slug === slug);
+  if(post) openPost(slug);
+}
+window.addEventListener('hashchange', () => handleHash(location.hash));
+
+// ── SCROLL STUFF ─────────────────────────────
+function setupScroll() {
+  window.addEventListener('scroll', () => {
+    // Back to top
+    const btt = document.getElementById('back-top');
+    btt.classList.toggle('show', window.scrollY > 400);
+    // Read progress
+    updateReadProgress();
+  });
+}
+
+function updateReadProgress() {
+  const el = document.getElementById('read-progress');
+  if(!document.getElementById('page-post').classList.contains('active')) { el.style.width='0%'; return; }
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct   = total > 0 ? (window.scrollY / total * 100) : 0;
+  el.style.width = pct + '%';
+}
+
+// ── COOKIE ───────────────────────────────────
+function checkCookieBanner() {
+  if(!localStorage.getItem('cookie-ok'))
+    setTimeout(() => document.getElementById('cookie-banner').style.display='flex', 2000);
+}
+function acceptCookies() {
+  localStorage.setItem('cookie-ok','1');
+  document.getElementById('cookie-banner').style.display='none';
+}
+
+// ── HELPERS ──────────────────────────────────
+function formatDate(d) {
+  return new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+</script>
+
+<!-- GOOGLE ANALYTICS — Replace UA-XXXXX with your ID -->
+<!-- <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script> -->
+
+</body>
+</html>

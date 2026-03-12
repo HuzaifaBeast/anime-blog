@@ -1,0 +1,68 @@
+name: 🤖 Daily AI Blog Generator
+
+on:
+  schedule:
+    - cron: '0 9 * * *'   # 2 PM Pakistan time daily
+  workflow_dispatch:
+    inputs:
+      custom_topic:
+        description: 'Custom topic (empty = auto trending)'
+        required: false
+        default: ''
+
+jobs:
+  generate-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: ⚙️ Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 🤖 Generate Blog Post
+        env:
+          OPENROUTER_API_KEY:  ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY:        ${{ secrets.GROQ_API_KEY }}
+          PIXABAY_API_KEY:     ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY:      ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          TOPIC="${{ github.event.inputs.custom_topic }}"
+          if [ -n "$TOPIC" ]; then
+            node scripts/generate_blog.js "$TOPIC"
+          else
+            node scripts/generate_blog.js
+          fi
+
+      - name: 📋 Show Result
+        run: cat last_generated.json
+
+      - name: 💾 Commit to GitHub
+        run: |
+          git config user.name  "AniPulse Bot"
+          git config user.email "bot@anipulse.com"
+          git add js/posts.js last_generated.json
+          git diff --staged --quiet || git commit -m "🤖 $(cat last_generated.json | python3 -c 'import sys,json; print(json.load(sys.stdin)[\"title\"][:60])')"
+          git push
+
+      - name: 🚀 Deploy to cPanel via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server:      ${{ secrets.FTP_SERVER }}
+          username:    ${{ secrets.FTP_USERNAME }}
+          password:    ${{ secrets.FTP_PASSWORD }}
+          local-dir:   ./
+          server-dir:  ${{ secrets.FTP_REMOTE_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/scripts/**
+            **/.github/**
+            **/last_generated.json
+            **/SETUP_GUIDE.md

@@ -1,0 +1,108 @@
+const POSTS = [
+  {
+    id: 1,
+    slug: "best-isekai-anime-2026",
+    title: "15 Best Isekai Anime of 2026 You Absolutely Cannot Miss",
+    excerpt: "From overpowered protagonists to mind-bending world-building — these isekai picks will consume your entire weekend.",
+    category: "Top Lists",
+    tags: ["isekai", "2026", "recommendations"],
+    date: "2026-03-10",
+    readTime: 8,
+    image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&q=80",
+    featured: true,
+    body: `<p>Isekai has evolved dramatically. No longer just "average guy gets teleported and becomes OP" — modern isekai explores philosophy, politics, and genuine character growth.</p><h2>1. Re:Zero Season 4</h2><p>Subaru's journey continues and this season does not hold back. The emotional weight of every death-loop hits harder than ever, with new characters that challenge his worldview.</p><h2>2. Mushoku Tensei: Final Arc</h2><p>Rudeus Greyrat's story reaches its climax in what many are calling the best final arc in isekai history. Studio Bind's animation is breathtaking.</p><h2>3. That Time I Got Reincarnated as a Slime: Revolution</h2><p>Rimuru's kingdom faces its greatest political challenge yet. This season leans heavily into the nation-building elements fans love.</p><h2>4. Overlord V</h2><p>Ainz Ooal Gown continues his conquest of the New World. Season 5 finally adapts the fan-favorite Dwarf Kingdom arc.</p><h2>5. The Eminence in Shadow Season 3</h2><p>Cid Kagenou's accidental genius reaches new heights of absurdist comedy while somehow getting more emotionally resonant.</p>`
+  },
+  {
+    id: 2,
+    slug: "saddest-anime-moments-all-time",
+    title: "25 Saddest Anime Moments That Destroyed Every Fan (Ranked)",
+    excerpt: "Grab your tissues. These scenes broke the internet, broke our hearts, and permanently broke our sleep schedules.",
+    category: "Reviews",
+    tags: ["sad", "emotional", "top list", "classic"],
+    date: "2026-03-08",
+    readTime: 12,
+    image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&q=80",
+    featured: true,
+    body: `<p>There's a specific kind of pain that only anime can deliver. It sneaks up on you during what seems like a normal episode and then absolutely destroys you.</p><h2>#1 — Your Lie in April: The Final Performance</h2><p>Nothing in anime history has made more people cry simultaneously. Kousei's final performance is a masterclass in visual storytelling — every frame is painted with grief and love in equal measure.</p><h2>#2 — Clannad After Story: Episode 18</h2><p>If you know, you know. If you don't — prepare yourself mentally before watching. This episode made entire forums go silent for days.</p><h2>#3 — Fullmetal Alchemist Brotherhood: Nina Tucker</h2><p>The scene that taught an entire generation that anime doesn't play safe. To this day it remains one of the most haunting moments in the medium.</p>`
+  },
+  {
+    id: 3,
+    slug: "spring-2026-anime-season-preview",
+    title: "Spring 2026 Anime Season: Every Major Show Ranked Before They Air",
+    excerpt: "The Spring 2026 lineup is stacked. Complete preview with hype ratings, studio scores, and our bold predictions.",
+    category: "News",
+    tags: ["spring 2026", "season preview", "news", "upcoming"],
+    date: "2026-03-05",
+    readTime: 6,
+    image: "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=800&q=80",
+    featured: false,
+    body: `<p>Spring is always the most competitive anime season. Studios save their best projects for spring, leaving viewers absolutely spoiled for choice in 2026.</p><h2>S-Tier Picks</h2><p>These shows have everything: strong source material, capable studios, and marketing that signals genuine passion from production teams. Do not sleep on these.</p><h2>A-Tier Dark Horses</h2><p>Less hype but potentially massive payoff. These are the shows that reward fans who do their research before the season starts.</p>`
+  },
+  {
+    id: 4,
+    slug: "attack-on-titan-legacy-2026",
+    title: "Attack on Titan's Complete Legacy: Why It Changed Anime Forever",
+    excerpt: "Five years after the finale, we examine how AoT permanently altered storytelling standards, fan culture, and the global anime industry.",
+    category: "Reviews",
+    tags: ["attack on titan", "legacy", "analysis"],
+    date: "2026-03-01",
+    readTime: 15,
+    image: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=800&q=80",
+    featured: false,
+    body: `<p>Attack on Titan ended debates. Not just internal anime debates — it ended the broader cultural conversation about whether anime could be serious art. Five years on, its influence is still expanding.</p><h2>The Global Impact</h2><p>AoT was the show that made people who had never watched anime tell their friends to watch anime. That's an almost impossible cultural achievement.</p>`
+  },
+  {
+    id: 5,
+    slug: "best-anime-beginners-guide-2026",
+    title: "The Perfect Anime Starter Pack: 10 Shows That Hook Non-Watchers",
+    excerpt: "Your friend says anime is 'too weird.' Show them these. Guaranteed conversion rate — we tested it on our families.",
+    category: "Top Lists",
+    tags: ["beginners", "recommendations", "starter", "guide"],
+    date: "2026-02-25",
+    readTime: 7,
+    image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=800&q=80",
+    featured: false,
+    body: `<p>The hardest part of getting someone into anime is the first show. Get it wrong and they dismiss the entire medium forever. Get it right and you've created a lifelong fan.</p><h2>The Gateway Shows</h2><p>These aren't necessarily the "best" anime ever made — they're the ones with the lowest entry barrier and highest chance of creating a new fan.</p>`
+  },
+  {
+    id: 6,
+    slug: "jujutsu-kaisen-season-3-full-review",
+    title: "Jujutsu Kaisen Season 3 Review: MAPPA Delivered the Impossible",
+    excerpt: "After the controversy, the delays, and the internet discourse — JJK Season 3 is here and it is genuinely spectacular.",
+    category: "Reviews",
+    tags: ["jujutsu kaisen", "mappa", "review", "2026"],
+    date: "2026-02-20",
+    readTime: 9,
+    image: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=800&q=80",
+    featured: false,
+    body: `<p>MAPPA had everything to prove. After the discourse surrounding their handling of previous seasons, Season 3 needed to be flawless. Somehow, against all odds, it is.</p><h2>Animation Quality</h2><p>The fight sequences in the first three episodes alone justify the hype. This is some of the most technically impressive animation in television history — not just anime history.</p>`
+  },
+  {
+    id: 7,
+    slug: "one-piece-final-saga-breakdown",
+    title: "One Piece Final Saga: Every Reveal, Theory, and What Comes Next",
+    excerpt: "Oda is wrapping up 27 years of storytelling. Here's everything we know, every theory that's been confirmed, and our predictions.",
+    category: "News",
+    tags: ["one piece", "final saga", "theory", "oda"],
+    date: "2026-02-15",
+    readTime: 11,
+    image: "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=800&q=80",
+    featured: false,
+    body: `<p>Twenty-seven years. Over 1100 chapters. One final saga to answer every question Oda has been planting since 1997. The pressure is immeasurable — and Oda appears to be rising to it.</p>`
+  },
+  {
+    id: 8,
+    slug: "top-anime-soundtracks-all-time",
+    title: "50 Best Anime Soundtracks Ever Made — The Definitive Ranking",
+    excerpt: "From Yoko Kanno to Hiroyuki Sawano — the composers who made us feel things we didn't know were possible through a screen.",
+    category: "Top Lists",
+    tags: ["music", "soundtrack", "top list", "composers"],
+    date: "2026-02-10",
+    readTime: 14,
+    image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80",
+    featured: false,
+    body: `<p>A great anime soundtrack doesn't just support the story — it becomes inseparable from it. These compositions have transcended their original series to become cultural touchstones.</p>`
+  },
+];
+const CATEGORIES = [...new Set(POSTS.map(p => p.category))];
+const POSTS_PER_PAGE = 6;
